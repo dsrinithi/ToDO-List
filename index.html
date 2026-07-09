@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Todo App</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Task Added Successfully</div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+
+            <h1>✨ My Todo List</h1>
+
+            <button id="darkModeBtn" onclick="toggleDarkMode()">
+                🌙
+            </button>
+
+        </div>
+
+        <!-- Add Task -->
+        <div class="input-box">
+
+            <input type="text"
+                   id="taskInput"
+                   placeholder="Enter your task...">
+
+            <select id="category">
+
+                <option value="Work">💼 Work</option>
+
+                <option value="Study">📘 Study</option>
+
+                <option value="Personal">🏠 Personal</option>
+
+                <option value="Shopping">🛒 Shopping</option>
+
+            </select>
+
+            <select id="priority">
+
+                <option value="High">🔴 High</option>
+
+                <option value="Medium">🟡 Medium</option>
+
+                <option value="Low">🟢 Low</option>
+
+            </select>
+
+            <input type="date"
+                   id="dueDate">
+
+            <button onclick="addTask()">
+                Add Task
+            </button>
+
+        </div>
+
+        <!-- Search -->
+        <div class="search-box">
+
+            <input type="text"
+                   id="searchInput"
+                   placeholder="🔍 Search task..."
+                   onkeyup="displayTasks()">
+
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="filters">
+
+            <button onclick="setFilter('all')">
+                All
+            </button>
+
+            <button onclick="setFilter('pending')">
+                Pending
+            </button>
+
+            <button onclick="setFilter('completed')">
+                Completed
+            </button>
+
+        </div>
+
+        <!-- Task Counter -->
+        <div class="stats">
+
+            <div class="card">
+                <h3 id="totalTasks">0</h3>
+                <p>Total</p>
+            </div>
+
+            <div class="card">
+                <h3 id="completedTasks">0</h3>
+                <p>Completed</p>
+            </div>
+
+            <div class="card">
+                <h3 id="pendingTasks">0</h3>
+                <p>Pending</p>
+            </div>
+
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state">
+
+            <h2>📋</h2>
+
+            <p>No Tasks Yet</p>
+
+            <small>Add your first task!</small>
+
+        </div>
+
+        <!-- Task List -->
+        <ul id="taskList"></ul>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
